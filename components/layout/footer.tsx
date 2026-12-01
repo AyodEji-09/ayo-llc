@@ -1,4 +1,5 @@
 import { NAVIGATION_LINKS, socials } from "@/data";
+import { POLICY_LINKS } from "@/config/policies";
 import Link from "next/link";
 import { Brand } from "../common/brand";
 
@@ -89,10 +90,24 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-[#0000614D] py-7 text-center">
-          <p className="text-center text-sm">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#0000614D] py-7 sm:flex-row">
+          <p className="text-center text-sm sm:text-left">
             © {new Date().getFullYear()} Copyright AYO LLC. All Rights Reserved.
           </p>
+          <nav
+            aria-label="Legal and policy links"
+            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm"
+          >
+            {POLICY_LINKS.map((policy) => (
+              <Link
+                key={policy.href}
+                href={policy.href}
+                className="transition-colors duration-200 hover:text-[#7C5CFC]"
+              >
+                {policy.name}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>
