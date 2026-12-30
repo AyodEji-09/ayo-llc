@@ -22,6 +22,7 @@ export const SocialMediaCard = ({ project }: SocialMediaCardProps) => {
           src={project.thumbnail}
           alt={project.title}
           fill
+          sizes="(max-width: 640px) 100vw, 384px"
           priority
           className="z-20 w-full object-cover object-center"
         />

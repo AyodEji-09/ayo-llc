@@ -6,12 +6,14 @@ interface ServicesSectionProps {
   subtitle?: string;
   header?: string;
   description?: string;
+  headingLevel?: "h1" | "h2";
 }
 
 export const ServicesSection = ({
   subtitle = "What We Offer",
   header = "Creative Solutions That Drive Results",
   description = "Empowering businesses and creators with creative excellence, strategic design, and impactful digital solutions that bring ideas to life and drive real growth.",
+  headingLevel,
 }: ServicesSectionProps) => {
   return (
     <section>
@@ -19,6 +21,7 @@ export const ServicesSection = ({
         subtitle={subtitle}
         header={header}
         description={description}
+        headingLevel={headingLevel}
       />
 
       <div className="mt-16 grid justify-items-center gap-x-8 gap-y-14 sm:mt-20 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-16 lg:grid-cols-3 lg:gap-x-12">

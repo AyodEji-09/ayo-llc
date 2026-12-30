@@ -12,7 +12,7 @@ export const BenefitCard = ({ icon, title, description }: BenefitCardProps) => {
       <div className="bg-secondary flex size-12 shrink-0 items-center justify-center rounded-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
         <Image
           src={icon}
-          alt="Benefit Card"
+          alt=""
           width={24}
           height={24}
           className="object-contain"

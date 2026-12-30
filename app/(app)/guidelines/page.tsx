@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import {
   PolicyLayout,
   PolicyList,
@@ -6,11 +6,12 @@ import {
   PolicySubSection,
 } from "@/components/policies/policy-layout";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Guidelines",
   description:
     "Acceptable use standards, content safety, child protection, security, and anti-spam guidelines for AYO LLC.",
-};
+  path: "/guidelines",
+});
 
 export default function GuidelinesPage() {
   return (

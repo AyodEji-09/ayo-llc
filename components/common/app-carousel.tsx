@@ -28,7 +28,8 @@ export const AppCarousel = ({ type = "book" }: { type: "book" | "review" }) => {
           {type === "book"
             ? books.map((book, idx) => (
                 <div key={idx} className="w-[220px] shrink-0 sm:w-[260px]">
-                  <BookCard book={book} />
+                  {/* 260px card, but the landscape cover is cropped from ~332px */}
+                  <BookCard book={book} sizes="332px" />
                 </div>
               ))
             : testimonials.map((testimonial, idx) => (
@@ -79,6 +80,7 @@ export const AppCarousel = ({ type = "book" }: { type: "book" | "review" }) => {
         <div className="mt-6 flex justify-center gap-4">
           <button
             onClick={scrollPrev}
+            aria-label="Previous review"
             className="cursor-pointer rounded-full border border-[#00006180] p-2 text-[#00006180] transition hover:bg-neutral-100"
           >
             <ArrowLeft className="h-5 w-5" />
@@ -86,6 +88,7 @@ export const AppCarousel = ({ type = "book" }: { type: "book" | "review" }) => {
 
           <button
             onClick={scrollNext}
+            aria-label="Next review"
             className="bg-secondary hover:bg-secondary/80 cursor-pointer rounded-full border p-2 text-white transition"
           >
             <ArrowRight className="h-5 w-5" />

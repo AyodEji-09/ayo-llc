@@ -2,7 +2,13 @@ import Image from "next/image";
 // import { Button } from "@/components/ui/button";
 import { type Book } from "@/data";
 
-export const BookCard = ({ book }: { book: Book }) => {
+export const BookCard = ({
+  book,
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px",
+}: {
+  book: Book;
+  sizes?: string;
+}) => {
   return (
     <div className="w-full">
       <div className="relative h-60 w-full overflow-hidden rounded-sm">
@@ -10,6 +16,7 @@ export const BookCard = ({ book }: { book: Book }) => {
           src={book.coverImage}
           alt={book.title}
           fill
+          sizes={sizes}
           className="object-cover"
         />
       </div>

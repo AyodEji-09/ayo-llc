@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import {
   PolicyLayout,
   PolicyList,
@@ -7,11 +7,12 @@ import {
   SimplyPutCallout,
 } from "@/components/policies/policy-layout";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Service",
   description:
     "Terms of Service governing access to and use of creative, digital, and media services provided by AYO LLC.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

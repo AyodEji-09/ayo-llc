@@ -4,6 +4,7 @@ interface GridWrapperProps {
   header: string;
   subtitle: string;
   description: string;
+  headingLevel?: "h1" | "h2";
   link?: {
     text: string;
     url: string;
@@ -14,6 +15,7 @@ export const GridWrapper = ({
   header,
   subtitle,
   description,
+  headingLevel: Heading = "h2",
   link,
 }: GridWrapperProps) => {
   return (
@@ -22,9 +24,9 @@ export const GridWrapper = ({
         <p className="text-secondary text-xs font-semibold tracking-[0.12em] uppercase sm:text-sm">
           {subtitle}
         </p>
-        <h2 className="text-3xl font-bold tracking-tight text-[#040815] md:text-4xl">
+        <Heading className="text-3xl font-bold tracking-tight text-[#040815] md:text-4xl">
           {header}
-        </h2>
+        </Heading>
       </div>
       <div
         className="col-span-3 space-y-5"

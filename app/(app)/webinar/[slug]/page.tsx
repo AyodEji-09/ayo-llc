@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/site";
 import { WEBINARS, getWebinarBySlug } from "@/config/webinar";
 import { WebinarDetailView } from "@/components/webinar/webinar-detail-view";
 
@@ -21,10 +22,11 @@ export async function generateMetadata({
     return { title: "Webinar Not Found" };
   }
 
-  return {
+  return pageMetadata({
     title: `${webinar.theme} — ${webinar.headline}`,
-    description: `${webinar.subtitle}: ${webinar.tagline}`,
-  };
+    description: `${webinar.subtitle}: ${webinar.tagline}`.trim(),
+    path: `/webinar/${webinar.slug}`,
+  });
 }
 
 export default async function WebinarDetailPage({

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { type Testimonial } from "@/data";
+import { reviewSlug } from "@/lib/site";
 
 export const ReviewCard = ({ testimonial }: { testimonial: Testimonial }) => {
   const truncatedTestimonial =
@@ -18,7 +19,7 @@ export const ReviewCard = ({ testimonial }: { testimonial: Testimonial }) => {
         {truncatedTestimonial}
         {testimonial.qa && testimonial.qa.length > 0 && (
           <Link
-            href={`/reviews/${encodeURIComponent(testimonial.name.toLowerCase().replace(/\s+/g, "-"))}`}
+            href={`/reviews/${reviewSlug(testimonial.name)}`}
             className="text-secondary ml-1 inline-block cursor-pointer font-medium hover:underline"
           >
             Read more

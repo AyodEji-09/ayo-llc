@@ -1,13 +1,14 @@
 import { GridWrapper } from "@/components/common/grid-wrapper";
 import { WhyChooseSection } from "@/components/sections/why-choose-section";
 import { ReviewsSection } from "@/components/sections/reviews-section";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
   description:
     "Learn more about AYO LLC - Your trusted creative solutions partner. Discover our mission, values, and commitment to delivering exceptional services.",
-};
+  path: "/about",
+});
 
 export default function About() {
   return (
@@ -16,6 +17,7 @@ export default function About() {
       <section>
         <GridWrapper
           header="About AYO LLC"
+          headingLevel="h1"
           subtitle="ABOUT US"
           description="AYO LLC is a USA-based creative solutions agency headquartered in Riverside, California. For over five years, we have partnered with businesses and creators to transform ideas into impactful brands through innovative design, strategic content, and digital excellence."
         />
