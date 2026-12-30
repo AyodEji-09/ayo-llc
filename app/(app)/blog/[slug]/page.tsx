@@ -75,7 +75,12 @@ export async function generateMetadata({params}: {params: Promise<{slug: string}
   return {
     title: post.title,
     description: post.excerpt || `Read ${post.title} on the AYO Blog.`,
+    alternates: {canonical: `/blog/${slug}`},
     openGraph: {
+      type: 'article',
+      siteName: 'AYO LLC',
+      url: `/blog/${slug}`,
+      publishedTime: post.publishedAt,
       title: post.title,
       description: post.excerpt || `Read ${post.title} on the AYO Blog.`,
       images: post.mainImage?.asset ? [urlFor(post.mainImage).width(1200).url()] : [],
@@ -90,7 +95,7 @@ export default async function BlogPostPage({params}: {params: Promise<{slug: str
   if (!post) notFound()
 
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
       <article className="mx-auto max-w-3xl px-6 py-16 sm:px-8 lg:py-20">
         <Link href="/blog" className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-[#000061] transition-opacity hover:opacity-70">
           <ArrowLeft size={16} />
@@ -141,6 +146,6 @@ export default async function BlogPostPage({params}: {params: Promise<{slug: str
           </Link>
         </div>
       </article>
-    </main>
+    </div>
   )
 }

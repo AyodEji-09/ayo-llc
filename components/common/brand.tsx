@@ -9,7 +9,7 @@ export const Brand = ({ logoBlue }: { logoBlue?: boolean }) => {
         alt="AYO LLC Logo"
         width={60}
         height={30}
-        priority
+        priority={!logoBlue}
       />
     </Link>
   );

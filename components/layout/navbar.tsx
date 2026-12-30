@@ -43,7 +43,7 @@ export const Navbar = ({ home }: { home?: boolean }) => {
         <div className="pointer-events-none absolute inset-0 -z-10">
           <Image
             src="/images/nav-bg.png"
-            alt="Navbar Background"
+            alt=""
             fill
             priority
             fetchPriority="high"
@@ -88,8 +88,10 @@ export const Navbar = ({ home }: { home?: boolean }) => {
             <div className="mb-8 flex items-center">
               <Brand logoBlue />
             </div>
-            <SheetTitle className="sr-only" />
-            <SheetDescription className="sr-only" />
+            <SheetTitle className="sr-only">Menu</SheetTitle>
+            <SheetDescription className="sr-only">
+              Site navigation
+            </SheetDescription>
             <nav className="flex flex-col space-y-4">
               <div className="flex flex-col items-start gap-6 text-base font-medium">
                 {NAVIGATION_LINKS.map((item, idx) => (

@@ -22,9 +22,9 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div className="space-y-4 lg:col-span-2">
-            <h1 className="text-lg font-medium tracking-tight text-[#1A202C]">
+            <h2 className="text-lg font-medium tracking-tight text-[#1A202C]">
               Quick Links
-            </h1>
+            </h2>
             <ul className="space-y-2.5 text-sm leading-relaxed sm:space-y-3">
               {NAVIGATION_LINKS.map((link, idx) => (
                 <li
@@ -44,9 +44,9 @@ export const Footer = () => {
 
           {/* Services */}
           <div className="space-y-4 lg:col-span-2">
-            <h1 className="text-lg font-medium tracking-tight text-[#1A202C]">
+            <h2 className="text-lg font-medium tracking-tight text-[#1A202C]">
               Our Services
-            </h1>
+            </h2>
             <ul className="space-y-2.5 text-sm leading-relaxed sm:space-y-3">
               {[
                 "Social Media Management",
@@ -68,9 +68,9 @@ export const Footer = () => {
 
           {/* Social */}
           <div className="space-y-4 lg:col-span-2">
-            <h1 className="text-lg font-medium tracking-tight text-[#010000]">
+            <h2 className="text-lg font-medium tracking-tight text-[#010000]">
               Follow Us
-            </h1>
+            </h2>
             <ul className="space-y-2.5 text-sm leading-relaxed sm:space-y-3">
               {socials.map((social, idx) => (
                 <li

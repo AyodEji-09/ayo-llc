@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import {
   PolicyLayout,
   PolicyList,
@@ -6,11 +6,12 @@ import {
   PolicySubSection,
 } from "@/components/policies/policy-layout";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "Privacy Law Disclosure, Notice at Collection, and full Privacy Policy for AYO LLC.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

@@ -1,7 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/site";
 import { partners, socialMediaProjects } from "@/data";
 import { SocialPlatformCard } from "@/components/common/social-platform-card";
+
+export const metadata = pageMetadata({
+  title: "Social Media Management Portfolio",
+  description:
+    "See how AYO LLC helps brands build a consistent social presence that feels clear, current, and worth following.",
+  path: "/portfolio/social-media-management",
+});
 
 const platforms = [
   {
@@ -110,6 +118,7 @@ export default function SocialMediaManagementPage() {
                 src={logo}
                 alt="Account logo"
                 fill
+                sizes="128px"
                 className="object-contain"
               />
             </div>

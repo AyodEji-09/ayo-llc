@@ -3,7 +3,26 @@ import { BookCard } from "@/components/common/book-card";
 import { EmptyState } from "@/components/common/empty-state";
 import { SocialMediaCard } from "@/components/common/social-media-card";
 import { services, books, socialMediaProjects, webProjects } from "@/data";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/lib/site";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const service = services.find((item) => item.slug === slug);
+
+  if (!service) return { title: "Portfolio Not Found" };
+
+  return pageMetadata({
+    title: `${service.title} Portfolio`,
+    description: service.description,
+    path: `/portfolio/${slug}`,
+  });
+}
 
 export default async function Portfolio({
   params,
@@ -24,9 +43,9 @@ export default async function Portfolio({
           <p className="text-secondary font-semibold uppercase">
             OUR PORTFOLIO
           </p>
-          <h2 className="my-3 text-3xl font-bold text-[#040815] md:text-4xl">
+          <h1 className="my-3 text-3xl font-bold text-[#040815] md:text-4xl">
             {service.title}
-          </h2>
+          </h1>
           <p className="text-primary mb-10 text-base font-normal sm:text-lg">
             {service.description}
           </p>

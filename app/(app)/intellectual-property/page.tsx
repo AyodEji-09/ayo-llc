@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { CopyrightReportForm } from "@/components/policies/copyright-report-form";
 import {
   PolicyLayout,
@@ -8,11 +8,12 @@ import {
   PolicySubSection,
 } from "@/components/policies/policy-layout";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Intellectual Property",
   description:
     "AYO LLC Copyright Policy, Copyright Infringement Report Form, Counter-Notices, and Trademark Policy.",
-};
+  path: "/intellectual-property",
+});
 
 export default function IntellectualPropertyPage() {
   return (

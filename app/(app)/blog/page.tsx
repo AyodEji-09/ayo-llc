@@ -2,6 +2,14 @@ import Link from 'next/link'
 import {Calendar, ArrowRight, Sparkles} from 'lucide-react'
 import {client} from '@/sanity/lib/client'
 import {urlFor} from '@/sanity/lib/image'
+import {pageMetadata} from '@/lib/site'
+
+export const metadata = pageMetadata({
+  title: 'Blog',
+  description:
+    'Discover insights, ideas and useful stories designed to help businesses grow, connect and build better digital experiences.',
+  path: '/blog',
+})
 
 const POSTS_QUERY = `*[
   _type == "post" &&
@@ -50,7 +58,7 @@ export default async function BlogPage() {
   const posts = await getPosts()
 
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
       <section className="relative overflow-hidden border-b border-[#EEF1F6] bg-linear-to-br from-[#F4FBFF] via-white to-[#FFF5FB]">
         <div className="absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#000061]/5" />
         <div className="absolute -right-24 top-10 h-72 w-72 rounded-full bg-purple-200/20" />
@@ -179,6 +187,6 @@ export default async function BlogPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

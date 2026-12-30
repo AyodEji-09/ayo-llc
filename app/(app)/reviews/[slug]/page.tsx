@@ -1,6 +1,25 @@
 import { notFound } from "next/navigation";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { testimonials } from "@/data";
+import type { Metadata } from "next";
+import { pageMetadata, reviewSlug } from "@/lib/site";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const testimonial = testimonials.find((t) => reviewSlug(t.name) === slug);
+
+  if (!testimonial) return { title: "Review Not Found" };
+
+  return pageMetadata({
+    title: `${testimonial.name}'s Review`,
+    description: `Read what ${testimonial.name}, ${testimonial.role}, says about working with AYO LLC.`,
+    path: `/reviews/${slug}`,
+  });
+}
 
 export default async function Review({
   params,
@@ -9,10 +28,7 @@ export default async function Review({
 }) {
   const { slug } = await params;
 
-  const testimonial = testimonials.find(
-    (t) =>
-      encodeURIComponent(t.name.toLowerCase().replace(/\s+/g, "-")) === slug,
-  );
+  const testimonial = testimonials.find((t) => reviewSlug(t.name) === slug);
 
   if (!testimonial) {
     notFound();
@@ -25,9 +41,9 @@ export default async function Review({
           <p className="text-secondary text-xs font-semibold tracking-[0.12em] uppercase sm:text-sm">
             What our clients say
           </p>
-          <h2 className="mt-3 mb-3 text-3xl font-bold tracking-tight text-[#040815] md:text-4xl">
+          <h1 className="mt-3 mb-3 text-3xl font-bold tracking-tight text-[#040815] md:text-4xl">
             Our Clients Kind Words
-          </h2>
+          </h1>
           <p className="text-primary text-base leading-relaxed font-normal sm:text-lg">
             Choose Ayo LLC - where innovative technology meets exceptional
             results

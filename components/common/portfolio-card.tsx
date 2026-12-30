@@ -23,7 +23,7 @@ const PortfolioCard = ({ project }: PortfolioCardProps) => {
           src={project.imageUrl}
           alt={project.title}
           fill
-          priority
+          sizes="(max-width: 640px) 100vw, 384px"
           className="z-20 w-full object-cover object-top"
         />
       </div>

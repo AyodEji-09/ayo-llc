@@ -14,6 +14,7 @@ export const PartnersMarquee = ({ partners }: { partners: string[] }) => {
                 src={partner}
                 alt={`Partner ${idx + 1}`}
                 fill
+                sizes="120px"
                 className="object-contain"
               />
             </div>

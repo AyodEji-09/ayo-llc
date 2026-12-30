@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import Image from "next/image";
 import { Calendar } from "lucide-react";
 import { WEBINARS } from "@/config/webinar";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Webinars",
   description:
     "Explore past and upcoming virtual trainings from AYO LLC, featuring practical sessions to help you grow your brand, skills, and creative projects.",
-};
+  path: "/webinar",
+});
 
 export default function WebinarIndexPage() {
   return (

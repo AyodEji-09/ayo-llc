@@ -3,12 +3,23 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { partners } from "@/data";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { PartnersMarquee } from "@/components/common/partners-marquee";
 import { ServicesSection } from "@/components/sections/services-section";
 import { WhyChooseSection } from "@/components/sections/why-choose-section";
 import { BookPublishingSection } from "@/components/sections/book-publishing-section";
 import { ReviewsSection } from "@/components/sections/reviews-section";
+
+const title = "AYO LLC - Your Creative Solutions Partner";
+const description =
+  "Welcome to AYO LLC - Your Creative Solutions Partner. We offer social media management, website design, graphic design, book publishing, illustration, animation, and video production services.";
+
+export const metadata: Metadata = {
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", siteName: "AYO LLC", type: "website" },
+};
 
 export default function Home() {
   return (
@@ -19,7 +30,7 @@ export default function Home() {
         <section className="relative min-h-screen overflow-hidden">
         <Image
           src="/images/bg.png"
-          alt="Background Image"
+          alt=""
           fill
           priority
           fetchPriority="high"
