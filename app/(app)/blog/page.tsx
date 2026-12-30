@@ -95,17 +95,13 @@ export default async function BlogPage() {
                 key={post._id}
                 className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="relative h-56 overflow-hidden bg-gray-100 sm:h-60">
+                <div className="relative aspect-square overflow-hidden bg-white">
                   {post.mainImage?.asset ? (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
-                      src={urlFor(post.mainImage)
-                        .width(900)
-                        .height(600)
-                        .fit('crop')
-                        .url()}
+                      src={urlFor(post.mainImage).width(900).fit('max').url()}
                       alt={post.mainImage.alt || post.title}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-contain"
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center bg-[#000061]">

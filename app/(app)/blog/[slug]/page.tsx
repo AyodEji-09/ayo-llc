@@ -121,11 +121,10 @@ export default async function BlogPostPage({params}: {params: Promise<{slug: str
           <img
             src={urlFor(post.mainImage)
               .width(1400)
-              .height(900)
-              .fit('crop')
+              .fit('max')
               .url()}
             alt={post.mainImage.alt || post.title}
-            className="w-full h-auto aspect-square object-contain rounded-xl mb-8"
+            className="mt-8 h-auto w-full rounded-xl"
           />
         )}
 
