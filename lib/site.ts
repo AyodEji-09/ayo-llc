@@ -3,6 +3,14 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.ayo-llc.com";
 export const SITE_NAME = "AYO LLC";
 
+/** Picture shown when a page is shared on WhatsApp, Facebook, LinkedIn, etc. */
+export const OG_IMAGE = {
+  url: "/images/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "AYO LLC",
+};
+
 interface PageMetadataOptions {
   title: string;
   description: string;
@@ -26,6 +34,7 @@ export function pageMetadata({
       url: path,
       siteName: SITE_NAME,
       type: "website",
+      images: [OG_IMAGE],
     },
   };
 }

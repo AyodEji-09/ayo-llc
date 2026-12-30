@@ -4,6 +4,7 @@ import {PortableText, type PortableTextComponents} from '@portabletext/react'
 import {notFound} from 'next/navigation'
 import {client} from '@/sanity/lib/client'
 import {urlFor} from '@/sanity/lib/image'
+import {OG_IMAGE} from '@/lib/site'
 
 const POST_QUERY = `*[
   _type == "post" &&
@@ -47,7 +48,7 @@ const portableTextComponents: PortableTextComponents = {
   types: {
     image: ({value}) => (
       /* eslint-disable-next-line @next/next/no-img-element */
-      <img src={urlFor(value).width(1200).fit('max').url()} alt={value.alt || ''} className="my-10 w-full rounded-xl shadow-md" />
+      <img src={urlFor(value).width(1200).fit('max').auto('format').url()} alt={value.alt || ''} loading="lazy" className="my-10 w-full rounded-xl shadow-md" />
     ),
   },
 }
@@ -83,7 +84,7 @@ export async function generateMetadata({params}: {params: Promise<{slug: string}
       publishedTime: post.publishedAt,
       title: post.title,
       description: post.excerpt || `Read ${post.title} on the AYO Blog.`,
-      images: post.mainImage?.asset ? [urlFor(post.mainImage).width(1200).url()] : [],
+      images: post.mainImage?.asset ? [urlFor(post.mainImage).width(1200).url()] : [OG_IMAGE],
     },
   }
 }
@@ -127,6 +128,7 @@ export default async function BlogPostPage({params}: {params: Promise<{slug: str
             src={urlFor(post.mainImage)
               .width(1400)
               .fit('max')
+              .auto('format')
               .url()}
             alt={post.mainImage.alt || post.title}
             className="mt-8 h-auto w-full rounded-xl"
