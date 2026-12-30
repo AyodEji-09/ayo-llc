@@ -98,7 +98,7 @@ export default async function BlogPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => (
+            {posts.map((post, index) => (
               <article
                 key={post._id}
                 className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
@@ -107,8 +107,9 @@ export default async function BlogPage() {
                   {post.mainImage?.asset ? (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
-                      src={urlFor(post.mainImage).width(900).fit('max').url()}
+                      src={urlFor(post.mainImage).width(900).fit('max').auto('format').url()}
                       alt={post.mainImage.alt || post.title}
+                      loading={index < 3 ? 'eager' : 'lazy'}
                       className="h-full w-full object-contain"
                     />
                   ) : (

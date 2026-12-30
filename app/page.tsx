@@ -2,7 +2,8 @@ import { GridWrapper } from "@/components/common/grid-wrapper";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
-import { partners } from "@/data";
+import { partners, socials } from "@/data";
+import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PartnersMarquee } from "@/components/common/partners-marquee";
@@ -18,12 +19,43 @@ const description =
 export const metadata: Metadata = {
   description,
   alternates: { canonical: "/" },
-  openGraph: { title, description, url: "/", siteName: "AYO LLC", type: "website" },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: SITE_NAME,
+    type: "website",
+    images: [OG_IMAGE],
+  },
+};
+
+// Tells search engines who the business is
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/favicon.png`,
+  email: "info@ayo-llc.com",
+  telephone: "+18586211597",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Riverside",
+    addressRegion: "CA",
+    addressCountry: "US",
+  },
+  sameAs: socials
+    .map((social) => social.href)
+    .filter((href) => href.startsWith("https://")),
 };
 
 export default function Home() {
   return (
     <div className="flex min-h-full w-full flex-col overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
+      />
       <AnnouncementBar />
       <main className="w-full grow overflow-x-hidden">
         {/* hero */}
